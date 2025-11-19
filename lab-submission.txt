@@ -30,3 +30,10 @@ docker volume rm todo-db
 
 and then we 
 docker compose up -d
+
+push to docker hub 
+
+tag the docker 
+
+docker tag 4fa59c5e5cee penghuot/lab2:latest
+docker push penghuot/lab2:latest
