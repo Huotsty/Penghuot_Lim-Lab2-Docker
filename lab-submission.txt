@@ -1,0 +1,32 @@
+docker build -t lab2 .
+-docker download node:lts-alpine image
+Dockerfile copied in your application and used yarn to install your application's dependencies. The CMD directive specifies the default command to run when starting a container from this image.
+
+it is for building image 
+-t flag tags your image lab2
+. meaning looking for dockerfile in the directory
+
+docker run -d -p 127.0.0.1:3000:3000 lab2
+-d mean detach meaning that they don't need to write log in the cmd 
+-p --publish creates a port mapping between the host and the containe
+
+-- update the application 
+after update some code 
+we build an image 
+and we want to run but cannot because port 3000 if already allocated because we running our old image 
+so we have to stop and remove that container and we run a new container 
+
+docker run -dp 127.0.0.1:3000:3000 lab2
+
+-- create persist volume 
+docker volume create todo-db
+docker run -dp 127.0.0.1:3000:3000 --mount type=volume,src=todo-db,target=/etc/todos lab2
+
+-- doing the docker compose 
+first create the compose.yaml 
+and then we continue using our same dockerfile 
+
+docker volume rm todo-db
+
+and then we 
+docker compose up -d
