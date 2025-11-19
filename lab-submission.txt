@@ -1,39 +1,54 @@
-docker build -t lab2 .
--docker download node:lts-alpine image
-Dockerfile copied in your application and used yarn to install your application's dependencies. The CMD directive specifies the default command to run when starting a container from this image.
 
-it is for building image 
--t flag tags your image lab2
-. meaning looking for dockerfile in the directory
+### Part 1: Containerize an application  
+- Built image with `docker build -t lab2 .`  
+- Used `node:lts-alpine` as base image.  
+- Dockerfile copied app and installed dependencies with `yarn`.  
+- CMD directive set default start command.  
+- Learned: how to tag images (`-t`) and locate Dockerfile (`.`).  
 
-docker run -d -p 127.0.0.1:3000:3000 lab2
--d mean detach meaning that they don't need to write log in the cmd 
--p --publish creates a port mapping between the host and the containe
+### Part 2: Run the application  
+- Ran container with `docker run -d -p 127.0.0.1:3000:3000 lab2`.  
+- `-d` runs in detached mode, `-p` maps host port to container port.  
+- Learned: how to access app in browser via mapped port.  
 
--- update the application 
-after update some code 
-we build an image 
-and we want to run but cannot because port 3000 if already allocated because we running our old image 
-so we have to stop and remove that container and we run a new container 
+### Part 3: Update the application  
+- After code changes, rebuilt image.  
+- Couldn’t run new container because port 3000 was already allocated.  
+- Stopped and removed old container, then ran new one with `docker run -dp 127.0.0.1:3000:3000 lab2`.  
+- Learned: importance of managing containers when updating.  
 
-docker run -dp 127.0.0.1:3000:3000 lab2
+### Part 4: Persist the DB  
+- Created volume with `docker volume create todo-db`.  
+- Ran container with `--mount type=volume,src=todo-db,target=/etc/todos`.  
+- Learned: volumes keep data even if container is removed.  
 
--- create persist volume 
-docker volume create todo-db
-docker run -dp 127.0.0.1:3000:3000 --mount type=volume,src=todo-db,target=/etc/todos lab2
+### Part 5: Use bind mounts  
+- Used bind mount to share host source code with container:  
+  ```
+  docker run -dp 127.0.0.1:3000:3000 \
+    -w /app --mount type=bind,src="$(pwd)",target=/app \
+    node:lts-alpine \
+    sh -c "yarn install && yarn run dev"
+  ```  
+- Nodemon restarted app automatically when files changed.  
+- Learned: bind mounts allow live development without rebuilding images.  
 
--- doing the docker compose 
-first create the compose.yaml 
-and then we continue using our same dockerfile 
+### Part 6: Multi-container apps  
+- Prepared for multi-container setup (app + database).  
+- Learned: containers can communicate and scale better when separated by function.  
 
-docker volume rm todo-db
+### Part 7: Docker Compose  
+- Created `compose.yaml`.  
+- Removed old volume with `docker volume rm todo-db`.  
+- Ran `docker compose up -d`.  
+- Learned: Compose simplifies running multi-container apps with one command.  
 
-and then we 
-docker compose up -d
+### Part 8: Share the application  
+- Tagged image: `docker tag 4fa59c5e5cee penghuot/lab2:latest`.  
+- Pushed to Docker Hub: `docker push penghuot/lab2:latest`.  
+- Learned: how to share images publicly via Docker Hub.  
 
-push to docker hub 
-
-tag the docker 
-
-docker tag 4fa59c5e5cee penghuot/lab2:latest
-docker push penghuot/lab2:latest
+### Part 9: Reflection  
+- Learned key Docker concepts: images, containers, volumes, bind mounts, and Compose.  
+- Practiced building, running, updating, persisting, and sharing applications.  
+- Gained confidence in containerizing apps and preparing them for development and deployment.  
